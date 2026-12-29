@@ -34,3 +34,7 @@ Los contratos de [`tests/data`](tests/data) parten de modelos públicos, y todos
 ## Tecnología
 
 PHP 8.2, Symfony 7, PHPUnit, PHPStan y Docker.
+
+## Licencia
+
+[MIT](LICENSE)
