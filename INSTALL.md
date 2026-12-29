@@ -15,7 +15,7 @@ read your instructions to install them.
 ### 1. Download source code from our repository
 
 ```bash
-git clone git@github.com:desarrolla2/viu_84_trabajo_fin_grado
+git clone https://github.com/desarrolla2/viu_84_proyecto.git
 ```
 
 ### 2. Configure your docker environment
