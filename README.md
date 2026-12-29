@@ -1,27 +1,36 @@
-# Proyecto de ingeniería del software
+# Extracción automática de información de documentos PDF
 
-Este repositorio contiene el trabajo realizado en el TRABAJO DE FIN DE GRADO de ingeniería informática de la Universidad
-Internacional de Valencia.
+[![CI](https://github.com/desarrolla2/viu_84_proyecto/actions/workflows/ci.yml/badge.svg)](https://github.com/desarrolla2/viu_84_proyecto/actions/workflows/ci.yml)
 
-## Introducción
+Lee un contrato en PDF y devuelve sus datos estructurados: el tipo de contrato, las partes y el inmueble o el vehículo.
+Es mi trabajo de fin de grado de Ingeniería Informática en la Universidad Internacional de Valencia (2024).
 
-Se pretende desarrollar una herramienta de software bajo el nombre "Herramienta de Extracción Automática de Información
-de Documentos PDF".
+La [memoria completa](https://github.com/desarrolla2/viu_84_memoria/blob/main/memoria.pdf) está en
+[viu_84_memoria](https://github.com/desarrolla2/viu_84_memoria).
 
-Esta herramienta tiene el propósito de convertir documentos en formato PDF en respuestas estructuradas, extrayendo
-información relevante del contenido.
+## Cómo funciona
 
-El objetivo principal de este proyecto es desarrollar una arquitectura de software que permite fácilmente ser extendida
-en el futuro.
+1. El **Generator** convierte el PDF en texto con `pdftotext` y limpia el resultado.
+2. El **Reader** averigua qué contrato es y extrae sus datos con la API de OpenAI.
 
-Para ello, este sistema contendrá a su vez otros subsistemas diseñados para ser fácilmente extensibles, lo que permitirá
-registrar nuevos componentes y mejorar la funcionalidad según las necesidades.
+Reconoce dos tipos de documento: el arrendamiento de vivienda y la compraventa de vehículos entre particulares. El
+dominio no depende de Symfony ni de OpenAI, así que se puede añadir otro formato u otro tipo de contrato sin tocar lo
+que ya hay.
 
-En cuanto a la metodología, se seguirán principios avanzados de ingeniería del software, como una arquitectura limpia,
-desarrollo dirigido por pruebas (TDD), y la contenerización de servicios mediante tecnologías como Docker.
+## Uso
 
-Además, se aplicarán metodologías ágiles como Extreme Programming (XP) y Kanban para una gestión eficiente.
+La instalación, con Docker, está en [INSTALL.md](INSTALL.md). Necesita una clave de la API de OpenAI. Después:
 
-## Documentación adicional
+```bash
+php bin/console app:run contrato.pdf
+```
 
-En la carpeta `doc` podrás encontrar la memoria de esta actividad, con información complementaria.
+También hay una [API HTTP](src/Infrastructure/Controller/ApiController.php).
+
+## Documentos de prueba
+
+Los contratos de [`tests/data`](tests/data) parten de modelos públicos, y todos sus datos personales son inventados.
+
+## Tecnología
+
+PHP 8.2, Symfony 7, PHPUnit, PHPStan y Docker.
